@@ -1,6 +1,6 @@
 # Predição de Compra em E-commerce
 
-MVP de Engenharia de Sistemas de Software Inteligentes: um modelo de classificação que estima se uma sessão de navegação vai terminar em compra, servido por uma aplicação full stack.
+MVP Acadêmico de Engenharia de Sistemas de Software Inteligentes: um modelo de classificação que estima se uma sessão de navegação vai terminar em compra, servido por uma aplicação full stack.
 
 > Em construção.
 
