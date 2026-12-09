@@ -107,7 +107,7 @@ Detalhes na seção 13 do notebook.
 | Ajustar o limiar com custos e margens reais | Teste A/B da intervenção | Usar os perfis de visitante para escolher o tipo de abordagem |
 | Validar o `PageValues` em tempo real | Monitoramento de desempenho e *drift* | Testar modelos de conjunto (Random Forest, Gradient Boosting) |
 
-O backlog completo, com histórias de usuário e critérios de aceite, está em [docs/backlog.md](docs/backlog.md).
+O backlog completo, com histórias de usuário, requisitos não funcionais, tarefas técnicas e critérios de aceite, está em [docs/backlog.md](docs/backlog.md).
 
 ## Estrutura do repositório
 
