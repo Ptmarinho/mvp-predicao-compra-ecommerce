@@ -1,0 +1,242 @@
+:root {
+  --cor-primaria: #2f7d6d;
+  --cor-primaria-escura: #23604f;
+  --cor-positivo: #2f7d6d;
+  --cor-negativo: #8a5a00;
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-borda: #d9e2ec;
+  --cor-fundo: #f5f7fa;
+  --cor-superficie: #ffffff;
+  --raio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.5;
+}
+
+.cabecalho {
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.cabecalho h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.cabecalho p {
+  margin: 0 auto;
+  max-width: 40rem;
+  opacity: 0.9;
+}
+
+.conteudo {
+  max-width: 56rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.exemplos__titulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.botao-exemplo {
+  border: 1px solid var(--cor-primaria);
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.botao-exemplo:hover,
+.botao-exemplo:focus-visible {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 0.4rem;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+label.opcao {
+  flex-direction: row;
+  align-items: center;
+  align-self: end;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+input[type="number"],
+select {
+  font: inherit;
+  color: var(--cor-texto);
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+}
+
+input:invalid {
+  border-color: #c0392b;
+}
+
+.codigos {
+  margin-top: 1rem;
+}
+
+.codigos summary {
+  cursor: pointer;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.botao-prever {
+  width: 100%;
+  padding: 0.85rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  background: var(--cor-primaria);
+  border: none;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.botao-prever:hover,
+.botao-prever:focus-visible {
+  background: var(--cor-primaria-escura);
+}
+
+.botao-prever:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.resultado {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 6px solid var(--cor-destaque, var(--cor-primaria));
+  border-radius: var(--raio);
+}
+
+.resultado--compra {
+  --cor-destaque: var(--cor-positivo);
+}
+
+.resultado--sem-compra {
+  --cor-destaque: var(--cor-negativo);
+}
+
+.resultado__classe {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.barra {
+  height: 0.9rem;
+  background: var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra__preenchimento {
+  height: 100%;
+  width: 0;
+  background: var(--cor-destaque);
+  transition: width 0.4s ease;
+}
+
+.resultado__probabilidade {
+  margin: 0.5rem 0 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultado__mensagem {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.resultado__nota {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.erro {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--raio);
+  background: #fdecea;
+  color: #8e1c11;
+}
+
+.rodape {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.rodape a {
+  color: var(--cor-primaria);
+}

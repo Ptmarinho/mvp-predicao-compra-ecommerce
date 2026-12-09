@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predição de Compra em E-commerce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <h1>Predição de Compra em E-commerce</h1>
+    <p>Informe o comportamento de uma sessão de navegação e o modelo estima se ela vai terminar em compra.</p>
+  </header>
+
+  <main class="conteudo">
+    <section class="exemplos" aria-label="Exemplos prontos">
+      <span class="exemplos__titulo">Preencher com um exemplo:</span>
+      <button type="button" class="botao-exemplo" data-exemplo="decidido">Comprador decidido</button>
+      <button type="button" class="botao-exemplo" data-exemplo="explorador">Explorador de conteúdo</button>
+      <button type="button" class="botao-exemplo" data-exemplo="rejeicao">Rejeição imediata</button>
+    </section>
+
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>Comportamento na sessão</legend>
+        <div class="grade">
+          <label>Páginas de produto vistas
+            <input type="number" name="product_related" min="0" step="1" value="10" required>
+          </label>
+          <label>Tempo em páginas de produto (min)
+            <input type="number" name="product_related_duration" min="0" step="0.1" value="5" required>
+          </label>
+          <label>Páginas administrativas (conta, login)
+            <input type="number" name="administrative" min="0" step="1" value="0" required>
+          </label>
+          <label>Tempo em páginas administrativas (min)
+            <input type="number" name="administrative_duration" min="0" step="0.1" value="0" required>
+          </label>
+          <label>Páginas informativas
+            <input type="number" name="informational" min="0" step="1" value="0" required>
+          </label>
+          <label>Tempo em páginas informativas (min)
+            <input type="number" name="informational_duration" min="0" step="0.1" value="0" required>
+          </label>
+          <label>Taxa de rejeição média (%)
+            <input type="number" name="bounce_rates" min="0" max="100" step="0.1" value="0" required>
+          </label>
+          <label>Taxa de saída média (%)
+            <input type="number" name="exit_rates" min="0" max="100" step="0.1" value="3" required>
+          </label>
+          <label>Valor das páginas visitadas (PageValues)
+            <input type="number" name="page_values" min="0" step="0.1" value="0" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contexto da visita</legend>
+        <div class="grade">
+          <label>Mês
+            <select name="month">
+              <option value="Jan">Janeiro</option>
+              <option value="Feb">Fevereiro</option>
+              <option value="Mar">Março</option>
+              <option value="Apr">Abril</option>
+              <option value="May">Maio</option>
+              <option value="June">Junho</option>
+              <option value="Jul">Julho</option>
+              <option value="Aug">Agosto</option>
+              <option value="Sep">Setembro</option>
+              <option value="Oct">Outubro</option>
+              <option value="Nov" selected>Novembro</option>
+              <option value="Dec">Dezembro</option>
+            </select>
+          </label>
+          <label>Tipo de visitante
+            <select name="visitor_type">
+              <option value="Returning_Visitor" selected>Recorrente</option>
+              <option value="New_Visitor">Novo</option>
+              <option value="Other">Outro</option>
+            </select>
+          </label>
+          <label>Proximidade de data especial (0 a 1)
+            <input type="number" name="special_day" min="0" max="1" step="0.2" value="0" required>
+          </label>
+          <label class="opcao">
+            <input type="checkbox" name="weekend"> Sessão no fim de semana
+          </label>
+        </div>
+        <details class="codigos">
+          <summary>Códigos técnicos (já anonimizados no dataset)</summary>
+          <div class="grade">
+            <label>Sistema operacional
+              <input type="number" name="operating_systems" min="1" step="1" value="2" required>
+            </label>
+            <label>Navegador
+              <input type="number" name="browser" min="1" step="1" value="2" required>
+            </label>
+            <label>Região
+              <input type="number" name="region" min="1" step="1" value="1" required>
+            </label>
+            <label>Origem do tráfego
+              <input type="number" name="traffic_type" min="1" step="1" value="2" required>
+            </label>
+          </div>
+        </details>
+      </fieldset>
+
+      <button type="submit" class="botao-prever">Prever intenção de compra</button>
+    </form>
+
+    <section id="resultado" class="resultado" hidden aria-live="polite">
+      <p class="resultado__classe" id="resultado-classe"></p>
+      <div class="barra" role="img" id="barra-rotulo">
+        <div class="barra__preenchimento" id="barra-preenchimento"></div>
+      </div>
+      <p class="resultado__probabilidade" id="resultado-probabilidade"></p>
+      <p class="resultado__mensagem" id="resultado-mensagem"></p>
+      <p class="resultado__nota">
+        O modelo indica compra a partir de ~17% de probabilidade: ele foi treinado para não perder compradores.
+        Pelas premissas do notebook, abordar já compensa acima de 20% (custo de R$ 5 ÷ margem de R$ 25).
+      </p>
+    </section>
+
+    <p id="erro" class="erro" hidden role="alert"></p>
+  </main>
+
+  <footer class="rodape">
+    Modelo: SVM treinado com o dataset Online Shoppers Purchasing Intention (UCI) ·
+    <a href="http://127.0.0.1:5000/openapi/swagger" target="_blank" rel="noopener">Documentação da API</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

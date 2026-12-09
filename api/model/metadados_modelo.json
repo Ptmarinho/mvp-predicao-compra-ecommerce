@@ -1,0 +1,40 @@
+{
+  "modelo": "SVM",
+  "transformacao_numerica": "Log + padronização",
+  "hiperparametros": {
+    "C": "0.5",
+    "class_weight": "balanced",
+    "gamma": "0.01"
+  },
+  "metricas_teste": {
+    "F1": 0.6557,
+    "Recall": 0.7801,
+    "Precisão": 0.5655,
+    "ROC-AUC": 0.9146,
+    "Acurácia": 0.8731
+  },
+  "atributos": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType",
+    "Weekend"
+  ],
+  "versoes": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
