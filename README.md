@@ -19,19 +19,28 @@ Em uma loja online, só **~15% das sessões terminam em compra**. Abordar todos 
 | **Métrica do modelo** | F1-score da classe "comprou" (acurácia engana: "ninguém compra" acerta 84,5%) |
 | **Métrica do negócio** | Resultado financeiro das abordagens em relação a abordar todo mundo |
 
-## Resultados
+## O que o produto entrega
 
-| Métrica (conjunto de teste, 2.466 sessões nunca vistas) | Valor |
-|---|---|
-| F1-score | **0,66** |
-| Recall (compradores capturados) | **78%** |
-| Precisão | 0,57 |
-| ROC-AUC | 0,91 |
+**Na jornada de compra:** o visitante navega pela loja → o modelo lê o comportamento dele ainda durante a sessão → o time de growth recebe a recomendação de abordar ou não → a abordagem vai só para quem tem chance real de comprar.
 
-- **Modelo escolhido:** SVM com transformação logarítmica e padronização, entre KNN, Árvore de Classificação, Naive Bayes e SVM comparados com validação cruzada.
-- **Impacto estimado:** abordar quem o modelo indica rende **≈ R$ 4.800** no conjunto de teste; abordar todo mundo dá **prejuízo de R$ 2.780** (premissas: R$ 5 por abordagem e R$ 25 de margem por comprador abordado).
-- **Perfis de visitante:** o agrupamento das sessões mostrou que **13% das sessões ("compradores decididos") geram 54% das compras**.
-- **Principal risco:** o modelo depende muito do `PageValues`. Sem ele, o F1 cai para 0,37, então é preciso confirmar que o dado existe em tempo real antes de ir para produção.
+- **Encontra os compradores a tempo:** de cada 5 visitantes que vão comprar, o modelo identifica 4 enquanto ainda estão navegando.
+- **Gasta a abordagem com quem importa:** de cada 10 sessões que o modelo indica, quase 6 terminam em compra. Sem o modelo, seriam só 1 ou 2.
+- **Transforma prejuízo em ganho:** abordar todo mundo daria **prejuízo de R$ 2.780**; abordar só quem o modelo indica rende **≈ R$ 4.800** no mesmo grupo de visitantes (premissas: R$ 5 por abordagem e R$ 25 de margem por comprador abordado).
+- **Revela quem sustenta as vendas:** **13% dos visitantes ("compradores decididos") geram mais da metade das compras**. São eles que a loja não pode atrapalhar com pop-ups ou atrito no checkout.
+- **Aponta o próximo risco a resolver:** o sinal mais forte de compra é ter passado por páginas valiosas (`PageValues`). Antes de ir para produção, é preciso confirmar que esse dado está disponível durante a sessão.
+
+### Qualidade técnica
+
+Medida em 2.466 sessões que o modelo nunca viu durante o treino:
+
+| Métrica | Valor | O que significa |
+|---|---|---|
+| Recall | **78%** | Compradores identificados |
+| Precisão | 0,57 | Acerto entre as sessões indicadas para abordagem |
+| F1-score | **0,66** | Equilíbrio entre os dois acima |
+| ROC-AUC | 0,91 | Capacidade de ordenar visitantes por chance de compra |
+
+**Modelo escolhido:** SVM com transformação logarítmica e padronização, após comparar KNN, Árvore de Classificação, Naive Bayes e SVM com validação cruzada.
 
 A análise completa está no [notebook](notebook/mvp_predicao_compra.ipynb), e as escolhas e seus porquês estão no [registro de decisões](docs/decisoes.md).
 
