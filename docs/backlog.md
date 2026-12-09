@@ -2,6 +2,26 @@
 
 Itens do MVP organizados por tipo, cada um com critérios de aceite objetivos.
 
+## Contexto do produto
+
+**O problema da loja:** só ~15% das visitas terminam em compra. O time de growth quer abordar (chat, cupom) quem tem chance real de comprar, sem gastar com quem só está olhando.
+
+**Objetivo do produto:** aumentar a margem por sessão abordada, acionando a intervenção só quando ela compensa.
+
+**Como os itens se conectam à jornada de compra:**
+
+| Momento da jornada | O que o produto entrega | Itens |
+|---|---|---|
+| O visitante navega pela loja | O comportamento de navegação vira um modelo de intenção de compra | T1, T2 |
+| A sessão está acontecendo | O analista vê a chance de compra e se deve abordar | H1 |
+| A loja decide se investe na abordagem | O resultado financeiro mostra se o modelo compensa | H2 |
+| Antes de o modelo decidir quem é abordado | Só um modelo que atende aos requisitos mínimos vai para produção | R1, R3 |
+| Durante todo o processo | Os dados do visitante são protegidos e validados | R2, R4 |
+
+As histórias H3 e H4 atendem ao **avaliador**, que precisa reproduzir e conferir o trabalho.
+
+---
+
 | Tipo | Quando é usado |
 |---|---|
 | **História de usuário** | Funcionalidade usada por alguém para tomar uma decisão |
@@ -122,3 +142,19 @@ O sistema deve usar e guardar o mínimo de dados possível.
 | Teste A/B da intervenção | Provar que a abordagem aumenta a margem, não só que o modelo acerta |
 | Monitoramento de desempenho e *drift* | Os dados cobrem um único ano e uma única loja |
 | Usar os perfis de sessão para escolher a intervenção | Ex.: chat para o explorador de conteúdo, nenhuma abordagem para o comprador decidido |
+
+---
+
+## Analogia: priorizar o backlog é como priorizar sessões
+
+O problema que o modelo resolve na loja é o mesmo que um PM resolve no backlog: **recursos limitados e a necessidade de escolher onde investir.**
+
+| Na loja (o modelo) | No backlog (o PM) |
+|---|---|
+| Os atendentes são limitados | O tempo do time é limitado |
+| Abordar só as sessões com chance de compra | Fazer primeiro os itens *Must* |
+| Abordar quem não compra custa R$ 5 | Fazer um item de pouco valor custa tempo que faltará para outro |
+| Abaixo de 20% de chance, a abordagem não compensa | Itens *Could* só entram se sobrar capacidade |
+| O comprador decidido não precisa de abordagem | Item que já funciona bem não precisa de investimento extra |
+
+Em ambos os casos, a decisão certa não é "fazer tudo", e sim **comparar o valor esperado com o custo** e investir onde a conta fecha.
